@@ -161,6 +161,15 @@ a.btn{transition:none}
 .ref .out{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border:1px dashed rgba(95,211,196,.5);border-radius:10px;background:#0A0E17;flex-wrap:wrap}
 .ref .code{font-size:17px;font-weight:700;color:#fff;letter-spacing:.5px}
 .ref .copied{font-size:12.5px;color:var(--acc2)}
+.ref .mkpanel{background:#16202F;border:1px solid rgba(95,211,196,.45);border-radius:14px;padding:16px;margin:4px 0 18px}
+.ref .mkhead{display:block;font-size:16px;color:#fff;margin-bottom:10px}
+.ref .inp{display:block;width:100%;background:#0A0E17;border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--ink);font-family:inherit;font-size:16px}
+.ref .inp:focus{outline:none;border-color:var(--acc2)}
+.ref .mkbtn{display:block;width:100%;margin-top:10px;background:var(--acc2);color:#0A0E17;font-weight:700;border:0;border-radius:12px;padding:14px;font-size:16px;font-family:inherit;cursor:pointer}
+.ref .mkbtn:active{opacity:.85}
+.ref .out{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px;border:1px dashed rgba(95,211,196,.55);border-radius:12px;background:#0A0E17;flex-wrap:wrap}
+.ref .code{font-size:20px;font-weight:700;color:#fff;letter-spacing:1px}
+.ref .copied{font-size:13px;color:var(--acc2)}
 </style></head>
 <body>
 <header><div class="top" style="max-width:1040px;margin:0 auto"><div class="brand"><div class="mark" style="width:48px;height:48px;font-size:26px;border-radius:12px">ك</div><div><b style="font-size:30px;letter-spacing:0;line-height:1.1">كادر</b></div></div><a class="pill" href="#contact">أول كليب مجاناً</a></div><p class="tagline">فريق متخصص في المونتاج والترجمة وإدارة الصفحات.</p></header>
@@ -191,14 +200,16 @@ a.btn{transition:none}
 
 <section><div class="ref">
 <h2>شارك العرض وخد أكتر</h2>
-<p class="lead2">مش لازم تبيع حاجة. خد كود باسمك وابعته لناس تعرفها، والكود هو اللي بيقولنا مين جالك من مين.</p>
-<ol>
-<li class="mk"><b class="n">١</b>اكتب اسمك، خد كودك، وابعته لأي حد تعرفه مع لينك الصفحة.
-<div class="genrow"><input id="nm" class="inp" type="text" autocomplete="off" placeholder="اسمك" aria-label="اسمك"><button id="mkbtn" class="mkbtn" type="button">خد كودك</button></div>
+<div class="mkpanel">
+<b class="mkhead">كودك في ثانية</b>
+<input id="nm" class="inp" type="text" autocomplete="off" placeholder="اكتب اسمك" aria-label="اكتب اسمك">
+<button id="mkbtn" class="mkbtn" type="button">خد كودك</button>
 <div id="out" class="out" hidden><span id="code" class="mono code"></span><button id="cpbtn" class="mini mail" type="button">نسخ</button><span id="done" class="copied" hidden>اتنسخ</span></div>
-</li>
-<li><b class="n">٢</b>أي حد بييجي بكودك ويشتري أي باقة، بياخد كليب إضافي مجاني.</li>
-<li><b class="n">٣</b>خصم إضافي بيوصل لحد ١٥٪ فوق الخصم الأساسي، على حسب عدد اللي دخلوا بكودك.</li>
+</div>
+<ol>
+<li><b class="n">١</b>اكتب اسمك وخد كودك.</li>
+<li><b class="n">٢</b>ابعته مع لينك الصفحة لأي حد تعرفه.</li>
+<li><b class="n">٣</b>اللي بييجي بكودك ويشتري باقة بياخد كليب إضافي مجاني.</li>
 </ol>
 <div class="tiers">
 <div class="tier"><b>لحد ١٥٪ خصم إضافي</b><span>فوق الخصم الأساسي، على حسب عدد اللي دخلوا بكودك</span></div>
