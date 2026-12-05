@@ -153,6 +153,14 @@ a.btn{transition:none}
 .ref .tier b{display:block;font-size:15px;color:#fff;margin-bottom:2px}
 .ref .tier span{font-size:12.5px;color:var(--muted)}
 .ref .fine{font-size:11.5px;color:var(--muted);line-height:1.8;margin:0}
+.ref .genrow{display:flex;gap:8px;margin-top:10px}
+.ref .inp{flex:1 1 auto;min-width:0;background:#0A0E17;border:1px solid var(--line);border-radius:10px;padding:11px 12px;color:var(--ink);font-family:inherit;font-size:14px}
+.ref .inp:focus{outline:none;border-color:var(--acc2)}
+.ref .mkbtn{flex:0 0 auto;background:var(--acc2);color:#0A0E17;font-weight:700;border:0;border-radius:10px;padding:11px 16px;font-size:14px;font-family:inherit;cursor:pointer}
+.ref .mkbtn:active{opacity:.85}
+.ref .out{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border:1px dashed rgba(95,211,196,.5);border-radius:10px;background:#0A0E17;flex-wrap:wrap}
+.ref .code{font-size:17px;font-weight:700;color:#fff;letter-spacing:.5px}
+.ref .copied{font-size:12.5px;color:var(--acc2)}
 </style></head>
 <body>
 <header><div class="top" style="max-width:1040px;margin:0 auto"><div class="brand"><div class="mark" style="width:48px;height:48px;font-size:26px;border-radius:12px">ك</div><div><b style="font-size:30px;letter-spacing:0;line-height:1.1">كادر</b></div></div><a class="pill" href="#contact">أول كليب مجاناً</a></div><p class="tagline">فريق متخصص في المونتاج والترجمة وإدارة الصفحات.</p></header>
@@ -185,7 +193,10 @@ a.btn{transition:none}
 <h2>شارك العرض وخد أكتر</h2>
 <p class="lead2">مش لازم تبيع حاجة. خد كود باسمك وابعته لناس تعرفها، والكود هو اللي بيقولنا مين جالك من مين.</p>
 <ol>
-<li><b class="n">١</b>خد كود باسمك، زي <b class="mono">AHMED01</b>، وابعته لأي حد تعرفه مع لينك الصفحة.</li>
+<li class="mk"><b class="n">١</b>اكتب اسمك، خد كودك، وابعته لأي حد تعرفه مع لينك الصفحة.
+<div class="genrow"><input id="nm" class="inp" type="text" autocomplete="off" placeholder="اسمك" aria-label="اسمك"><button id="mkbtn" class="mkbtn" type="button">خد كودك</button></div>
+<div id="out" class="out" hidden><span id="code" class="mono code"></span><button id="cpbtn" class="mini mail" type="button">نسخ</button><span id="done" class="copied" hidden>اتنسخ</span></div>
+</li>
 <li><b class="n">٢</b>أي حد بييجي بكودك ويشتري أي باقة، بياخد كليب إضافي مجاني.</li>
 <li><b class="n">٣</b>خصم إضافي بيوصل لحد ١٥٪ فوق الخصم الأساسي، على حسب عدد اللي دخلوا بكودك.</li>
 </ol>
@@ -214,5 +225,24 @@ function upd(){var ended=m.classList.contains("ended");
 document.querySelectorAll("a.act-mail,a.act-wa").forEach(function(a){
 var v=ended?a.dataset.end:a.dataset.off; if(v&&a.getAttribute("href")!==v)a.setAttribute("href",v);});}
 upd(); new MutationObserver(upd).observe(m,{attributes:true,attributeFilter:["class"]});})();
+</script>
+
+<script>
+(function(){
+var M={'ا':'a','أ':'a','إ':'e','آ':'a','ب':'b','ت':'t','ث':'th','ج':'g','ح':'h','خ':'kh','د':'d','ذ':'z','ر':'r','ز':'z','س':'s','ش':'sh','ص':'s','ض':'d','ط':'t','ظ':'z','ع':'a','غ':'gh','ف':'f','ق':'q','ك':'k','ل':'l','م':'m','ن':'n','ه':'h','و':'w','ي':'y','ى':'a','ة':'a','ء':'','ئ':'e','ؤ':'o'};
+function tr(s){var o='';for(var i=0;i<s.length;i++){var c=s.charAt(i);if(/[A-Za-z]/.test(c))o+=c;else if(M[c]!==undefined)o+=M[c];}
+return o.replace(/[^A-Za-z]/g,'').toUpperCase().slice(0,8);}
+function rnd(){var a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='';for(var i=0;i<3;i++)s+=a.charAt(Math.floor(Math.random()*a.length));return s;}
+var inp=document.getElementById('nm'),btn=document.getElementById('mkbtn'),out=document.getElementById('out'),cd=document.getElementById('code'),cp=document.getElementById('cpbtn'),dn=document.getElementById('done');
+if(!inp)return;
+function make(){var n=inp.value.trim().split(/\s+/)[0]||'';var b=tr(n);cd.textContent=(b||'KADR')+'-'+rnd();out.hidden=false;dn.hidden=true;cp.textContent='نسخ';inp.blur();}
+function copy(){var txt=cd.textContent;
+function ok(){dn.hidden=false;cp.textContent='اتنسخ';setTimeout(function(){cp.textContent='نسخ';dn.hidden=true;},2000);}
+function fb(){var ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(e){}document.body.removeChild(ta);}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,fb);}else{fb();}}
+btn.addEventListener('click',make);
+inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();make();}});
+cp.addEventListener('click',copy);
+})();
 </script>
 </body></html>
