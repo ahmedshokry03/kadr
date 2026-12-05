@@ -17,9 +17,10 @@
     line-height:1.75; -webkit-font-smoothing:antialiased;
   }
   a{color:inherit}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px;box-sizing:border-box}
+  .pill{margin-inline:2px}
   header{border-bottom:1px solid var(--line)}
-  .top{display:flex;align-items:center;justify-content:space-between;padding:18px 0;gap:16px;flex-wrap:wrap}
+  .top{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;gap:16px;flex-wrap:wrap}
   .brand{display:flex;align-items:center;gap:12px}
   .mark{
     width:38px;height:38px;border-radius:10px;flex:0 0 auto;
@@ -78,7 +79,7 @@
 </head>
 <body>
 <header>
-  <div class="wrap top">
+  <div class="top" style="max-width:1040px;margin:0 auto">
     <div class="brand">
       <div class="mark">أ.ش</div>
       <div><b>أحمد شكري</b><span>قص وتحرير كليبات قصيرة</span></div>
