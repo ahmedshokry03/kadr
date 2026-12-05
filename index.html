@@ -158,6 +158,7 @@ a.btn{transition:none}
 .ref .inp:focus{outline:none;border-color:var(--acc2)}
 .ref .mkbtn{flex:0 0 auto;background:var(--acc2);color:#0A0E17;font-weight:700;border:0;border-radius:10px;padding:11px 16px;font-size:14px;font-family:inherit;cursor:pointer}
 .ref .mkbtn:active{opacity:.85}
+.ref .out[hidden]{display:none}
 .ref .out{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border:1px dashed rgba(95,211,196,.5);border-radius:10px;background:#0A0E17;flex-wrap:wrap}
 .ref .code{font-size:17px;font-weight:700;color:#fff;letter-spacing:.5px}
 .ref .copied{font-size:12.5px;color:var(--acc2)}
@@ -168,7 +169,7 @@ a.btn{transition:none}
 .ref .mkbtn{display:block;width:100%;margin-top:10px;background:var(--acc2);color:#0A0E17;font-weight:700;border:0;border-radius:12px;padding:14px;font-size:16px;font-family:inherit;cursor:pointer}
 .ref .mkbtn:active{opacity:.85}
 .ref .out{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px;border:1px dashed rgba(95,211,196,.55);border-radius:12px;background:#0A0E17;flex-wrap:wrap}
-.ref .code{font-size:20px;font-weight:700;color:#fff;letter-spacing:1px}
+.ref .code{font-size:20px;font-weight:700;color:#fff;letter-spacing:.5px}
 .ref .copied{font-size:13px;color:var(--acc2)}
 </style></head>
 <body>
@@ -204,7 +205,7 @@ a.btn{transition:none}
 <b class="mkhead">كودك في ثانية</b>
 <input id="nm" class="inp" type="text" autocomplete="off" placeholder="اكتب اسمك" aria-label="اكتب اسمك">
 <button id="mkbtn" class="mkbtn" type="button">خد كودك</button>
-<div id="out" class="out" hidden><span id="code" class="mono code"></span><button id="cpbtn" class="mini mail" type="button">نسخ</button><span id="done" class="copied" hidden>اتنسخ</span></div>
+<div id="out" class="out" hidden><span id="code" class="mono code"></span><button id="cpbtn" class="mini mail" type="button">نسخ</button></div>
 </div>
 <ol>
 <li><b class="n">١</b>اكتب اسمك وخد كودك.</li>
@@ -244,11 +245,11 @@ var M={'ا':'a','أ':'a','إ':'e','آ':'a','ب':'b','ت':'t','ث':'th','ج':'g',
 function tr(s){var o='';for(var i=0;i<s.length;i++){var c=s.charAt(i);if(/[A-Za-z]/.test(c))o+=c;else if(M[c]!==undefined)o+=M[c];}
 return o.replace(/[^A-Za-z]/g,'').toUpperCase().slice(0,8);}
 function rnd(){var a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='';for(var i=0;i<3;i++)s+=a.charAt(Math.floor(Math.random()*a.length));return s;}
-var inp=document.getElementById('nm'),btn=document.getElementById('mkbtn'),out=document.getElementById('out'),cd=document.getElementById('code'),cp=document.getElementById('cpbtn'),dn=document.getElementById('done');
+var inp=document.getElementById('nm'),btn=document.getElementById('mkbtn'),out=document.getElementById('out'),cd=document.getElementById('code'),cp=document.getElementById('cpbtn');
 if(!inp)return;
-function make(){var n=inp.value.trim().split(/\s+/)[0]||'';var b=tr(n);cd.textContent=(b||'KADR')+'-'+rnd();out.hidden=false;dn.hidden=true;cp.textContent='نسخ';inp.blur();}
+function make(){var n=inp.value.trim().split(/\s+/)[0]||'';var b=tr(n);cd.textContent=(b||'KADR')+'-'+rnd();out.hidden=false;cp.textContent='نسخ';inp.blur();}
 function copy(){var txt=cd.textContent;
-function ok(){dn.hidden=false;cp.textContent='اتنسخ';setTimeout(function(){cp.textContent='نسخ';dn.hidden=true;},2000);}
+function ok(){cp.textContent='اتنسخ';setTimeout(function(){cp.textContent='نسخ';},2000);}
 function fb(){var ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(e){}document.body.removeChild(ta);}
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,fb);}else{fb();}}
 btn.addEventListener('click',make);
