@@ -58,7 +58,7 @@
   .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
   .price{display:flex;gap:26px;flex-wrap:wrap;align-items:baseline}
   .num{font-size:34px;font-weight:700;color:#fff;line-height:1.2}
-  .num small{font-size:13px;color:var(--muted);font-weight:400}
+  .num small{display:block;font-size:13px;color:var(--muted);font-weight:400;margin-top:2px}
   .free{margin-top:14px;font-size:14px;color:var(--acc2)}
   ul.steps{list-style:none;padding:0;margin:6px 0 0}
   ul.steps li{display:flex;gap:12px;padding:9px 0;font-size:14px;color:#C6CCD8;border-bottom:1px dashed rgba(255,255,255,.06)}
@@ -126,8 +126,8 @@
       <div class="box">
         <h2 style="color:var(--acc)">السعر</h2>
         <div class="price">
-          <div class="num">300 <small>جنيه / الكليب</small></div>
-          <div class="num">25 <small>دولار / الكليب خارج مصر</small></div>
+          <div class="num">300 <small>جنيه مصري للكليب</small></div>
+          <div class="num">25 <small>دولار للكليب خارج مصر</small></div>
         </div>
         <p class="free">أول كليب مجاناً — تجربة قبل أي التزام.</p>
       </div>
