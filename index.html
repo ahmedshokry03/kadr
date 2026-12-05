@@ -174,6 +174,8 @@ a.btn{transition:none}
 .ref .tier.hl{border-color:rgba(95,211,196,.45);background:#16202F;padding:16px 14px}
 .ref .tier.hl b{font-size:20px;margin-bottom:6px}
 .ref .tier.hl span{display:block;font-size:15.5px;color:#F2F5FA;line-height:1.7}
+.ref .hint{display:block;margin-top:8px;font-size:13px;color:var(--acc)}
+.ref .hint[hidden]{display:none}
 </style></head>
 <body>
 <header><div class="top" style="max-width:1040px;margin:0 auto"><div class="brand"><div class="mark" style="width:48px;height:48px;font-size:26px;border-radius:12px">ك</div><div><b style="font-size:30px;letter-spacing:0;line-height:1.1">كادر</b></div></div><a class="pill" href="#contact">أول كليب مجاناً</a></div><p class="tagline">فريق متخصص في المونتاج والترجمة وإدارة الصفحات.</p></header>
@@ -208,6 +210,7 @@ a.btn{transition:none}
 <b class="mkhead">كودك في ثانية</b>
 <input id="nm" class="inp" type="text" autocomplete="off" placeholder="اكتب اسمك" aria-label="اكتب اسمك">
 <button id="mkbtn" class="mkbtn" type="button">خد كودك</button>
+<span id="hint" class="hint" hidden>اكتب اسمك الأول</span>
 <div id="out" class="out" hidden><span id="code" class="mono code"></span><button id="cpbtn" class="mini mail" type="button">نسخ</button></div>
 </div>
 <ol>
@@ -250,7 +253,9 @@ return o.replace(/[^A-Za-z]/g,'').toUpperCase().slice(0,8);}
 function rnd(){var a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='';for(var i=0;i<3;i++)s+=a.charAt(Math.floor(Math.random()*a.length));return s;}
 var inp=document.getElementById('nm'),btn=document.getElementById('mkbtn'),out=document.getElementById('out'),cd=document.getElementById('code'),cp=document.getElementById('cpbtn');
 if(!inp)return;
-function make(){var n=inp.value.trim().split(/\s+/)[0]||'';var b=tr(n);cd.textContent=(b||'KADR')+'-'+rnd();out.hidden=false;cp.textContent='نسخ';inp.blur();}
+inp.addEventListener('input',function(){hint.hidden=true;});
+var hint=document.getElementById('hint');
+function make(){var raw=inp.value.trim();if(!raw){hint.hidden=false;out.hidden=true;inp.focus();return;}hint.hidden=true;var n=raw.split(/\s+/)[0];var b=tr(n);cd.textContent=(b||'KADR')+'-'+rnd();out.hidden=false;cp.textContent='نسخ';inp.blur();try{out.scrollIntoView({block:'nearest'})}catch(e){}}
 function copy(){var txt=cd.textContent;
 function ok(){cp.textContent='اتنسخ';setTimeout(function(){cp.textContent='نسخ';},2000);}
 function fb(){var ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(e){}document.body.removeChild(ta);}
