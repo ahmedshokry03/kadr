@@ -181,12 +181,12 @@ a.btn{transition:none}
 .pairs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
 @media(max-width:620px){.pairs{grid-template-columns:1fr}}
 .pairs figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.pairs img{display:block;width:100%;height:auto}
+.pairs img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 .pairs figcaption{padding:10px 14px 12px;font-size:13px;color:#C6CCD8}
 .pairs figcaption b{display:block;color:#fff;font-size:14px;margin-bottom:2px}
 .subzoom{margin-top:16px;display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
 @media(max-width:620px){.subzoom{grid-template-columns:1fr}}
-.subzoom img{display:block;width:100%;border-radius:12px;border:1px solid var(--line)}
+.subzoom img{display:block;width:100%;aspect-ratio:18/13;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
 .subzoom b{display:block;font-size:15px;margin-bottom:6px;color:#fff}
 .subzoom p{margin:0;font-size:13.5px;color:#C6CCD8}
 .faq{display:grid;gap:10px;margin-top:8px}
