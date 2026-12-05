@@ -1,19 +1,159 @@
 <!doctype html>
-<html>
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<title>My static Space</title>
-		<link rel="stylesheet" href="style.css" />
-	</head>
-	<body>
-		<div class="card">
-			<h1>Welcome to your static Space!</h1>
-			<p>You can modify this app directly by editing <i>index.html</i> in the Files and versions tab.</p>
-			<p>
-				Also don't forget to check the
-				<a href="https://huggingface.co/docs/hub/spaces" target="_blank">Spaces documentation</a>.
-			</p>
-		</div>
-	</body>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أحمد شكري — قص وتحرير كليبات قصيرة</title>
+<style>
+  :root{
+    --bg:#0A0E17; --panel:#111726; --line:rgba(255,255,255,.08);
+    --ink:#EAEDF4; --muted:#9AA3B2; --acc:#E8B44A; --acc2:#5FD3C4;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Noto Kufi Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+    line-height:1.75; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+  header{border-bottom:1px solid var(--line)}
+  .top{display:flex;align-items:center;justify-content:space-between;padding:18px 0;gap:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px}
+  .mark{
+    width:38px;height:38px;border-radius:10px;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--acc),#B87F1E);
+    display:grid;place-items:center;color:#141414;font-weight:700;font-size:15px;
+  }
+  .brand b{display:block;font-size:15px;letter-spacing:.2px}
+  .brand span{display:block;font-size:12px;color:var(--muted)}
+  .pill{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+
+  .hero{padding:58px 0 42px}
+  .kicker{font-size:12px;letter-spacing:1px;color:var(--acc);margin:0 0 14px}
+  h1{font-size:clamp(26px,4.6vw,42px);line-height:1.35;margin:0 0 16px;font-weight:700}
+  .lead{font-size:clamp(15px,2.2vw,18px);color:#C6CCD8;max-width:34em;margin:0}
+  .lead b{color:#fff;font-weight:700}
+
+  section{padding:34px 0}
+  h2{font-size:14px;letter-spacing:.5px;color:var(--muted);font-weight:700;margin:0 0 6px}
+  .note{font-size:13px;color:var(--muted);margin:0 0 22px}
+
+  .rail{display:flex;gap:16px;overflow-x:auto;padding:4px 0 18px;scroll-snap-type:x mandatory}
+  .rail::-webkit-scrollbar{height:8px}
+  .rail::-webkit-scrollbar-thumb{background:#232B3D;border-radius:8px}
+  .card{
+    flex:0 0 auto;width:250px;scroll-snap-align:start;
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  }
+  .card video{display:block;width:100%;aspect-ratio:9/16;background:#000;object-fit:cover}
+  .card .cap{padding:12px 14px 14px}
+  .card .cap b{display:block;font-size:14px;margin-bottom:2px}
+  .card .cap i{font-style:normal;font-size:12px;color:var(--muted)}
+  .tag{display:inline-block;font-size:11px;color:#141414;background:var(--acc);border-radius:6px;padding:1px 8px;margin-bottom:8px}
+
+  .split{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:stretch}
+  @media(max-width:760px){.split{grid-template-columns:1fr}}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
+  .price{display:flex;gap:26px;flex-wrap:wrap;align-items:baseline}
+  .num{font-size:34px;font-weight:700;color:#fff;line-height:1.2}
+  .num small{font-size:13px;color:var(--muted);font-weight:400}
+  .free{margin-top:14px;font-size:14px;color:var(--acc2)}
+  ul.steps{list-style:none;padding:0;margin:6px 0 0}
+  ul.steps li{display:flex;gap:12px;padding:9px 0;font-size:14px;color:#C6CCD8;border-bottom:1px dashed rgba(255,255,255,.06)}
+  ul.steps li:last-child{border-bottom:0}
+  ul.steps span{color:var(--acc);font-weight:700;flex:0 0 auto}
+
+  .contact{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+    border:1px solid var(--line);border-radius:10px;padding:11px 16px;font-size:14px;background:#0E1522;
+  }
+  .btn.primary{background:var(--acc);color:#141414;border-color:var(--acc);font-weight:700}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;direction:ltr;unicode-bidi:embed}
+  footer{border-top:1px solid var(--line);margin-top:26px;padding:24px 0 40px;color:var(--muted);font-size:12px}
+  footer p{margin:0 0 8px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div class="brand">
+      <div class="mark">أ.ش</div>
+      <div><b>أحمد شكري</b><span>قص وتحرير كليبات قصيرة</span></div>
+    </div>
+    <div class="pill">أول كليب مجاناً</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <p class="kicker">خدمة قص كليبات</p>
+    <h1>نطلّع من الفيديو الطويل كليبات قصيرة جاهزة للنشر</h1>
+    <p class="lead">قص على المقاطع اللي تستاهل، <b>ترجمة عربية دقيقة</b> بتوقيت متظبط على الصوت كلمة بكلمة، وتحرير يناسب الشورتس والريلز والتيك توك. لو عندك شكل معيّن في دماغك، نعمله زي ما تحب — أو نحسن عليه.</p>
+  </div>
+
+  <section>
+    <h2>نماذج</h2>
+    <p class="note">كل اللي تحت <b>شغل تجريبي عملناه بنفسنا</b> على مادة مرخّصة، مش شغل عملاء. كل نموذج بستايل مختلف عشان تختار اللي يناسبك.</p>
+    <div class="rail">
+      <div class="card">
+        <video controls playsinline preload="metadata" poster="vid/poster_d.jpg" src="vid/clipD_preview_wm.mp4"></video>
+        <div class="cap"><span class="tag">نموذج تجريبي</span><b>ترجمة + معلومة على الشاشة</b><i>معلومة رقمية مع ترجمة متزامنة</i></div>
+      </div>
+      <div class="card">
+        <video controls playsinline preload="metadata" poster="vid/poster_b.jpg" src="vid/clip_bold_preview.mp4"></video>
+        <div class="cap"><span class="tag">نموذج تجريبي</span><b>كابشن بولد</b><i>خط كبير وواضح للصوت المقفول</i></div>
+      </div>
+      <div class="card">
+        <video controls playsinline preload="metadata" poster="vid/poster_m.jpg" src="vid/clip_minimal_preview.mp4"></video>
+        <div class="cap"><span class="tag">نموذج تجريبي</span><b>ترجمة دقيقة بدون إضافات</b><i>سبتايتل صغير، الصورة هي البطل</i></div>
+      </div>
+      <div class="card">
+        <video controls playsinline preload="metadata" poster="vid/poster_h.jpg" src="vid/clip_hook_preview.mp4"></video>
+        <div class="cap"><span class="tag">نموذج تجريبي</span><b>افتتاحية قبل الكليب</b><i>سطر هوك على الشاشة قبل ما يبدأ</i></div>
+      </div>
+      <div class="card">
+        <video controls playsinline preload="metadata" poster="vid/poster_v.jpg" src="vid/clip_move_preview.mp4"></video>
+        <div class="cap"><span class="tag">نموذج تجريبي</span><b>قص وحركة</b><i>زووم وقطع وإعادة تأطير</i></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="split">
+      <div class="box">
+        <h2 style="color:var(--acc)">السعر</h2>
+        <div class="price">
+          <div class="num">300 <small>جنيه / الكليب</small></div>
+          <div class="num">25 <small>دولار / الكليب خارج مصر</small></div>
+        </div>
+        <p class="free">أول كليب مجاناً — تجربة قبل أي التزام.</p>
+      </div>
+      <div class="box">
+        <h2 style="color:var(--acc)">إزاي بنشتغل</h2>
+        <ul class="steps">
+          <li><span>١</span> تبعتلنا الفيديو أو اللينك.</li>
+          <li><span>٢</span> نختار المقاطع معاك.</li>
+          <li><span>٣</span> تستلم الكليبات جاهزة للنشر.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>تواصل</h2>
+    <div class="contact">
+      <a class="btn primary" href="mailto:ahmedshokry.work1@gmail.com">ahmedshokry.work1@gmail.com</a>
+      <a class="btn mono" href="tel:+201029212410">+20 102 921 2410</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>مصدر النماذج: بودكاست مجموعة مستخدمي ويكيميديا في مصر — الحلقة ٣، من ويكيميديا كومنز، مرخّص CC BY-SA 4.0. القص وإضافة الترجمة من عملنا.</p>
+    <p>النماذج المعروضة تجريبية وليست شغل عملاء، وموسومة على الشاشة بـ PREVIEW - DEMO.</p>
+  </footer>
+</main>
+</body>
 </html>
