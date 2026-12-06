@@ -51,3 +51,4 @@ vid/clip_wash_preview.mp4 filter=lfs diff=lfs merge=lfs -text
 media/pair_lect.jpg filter=lfs diff=lfs merge=lfs -text
 media/pair_wash.jpg filter=lfs diff=lfs merge=lfs -text
 media/pair_lect_page.jpg filter=lfs diff=lfs merge=lfs -text
+vid/clip_achilles_1080.mp4 filter=lfs diff=lfs merge=lfs -text
