@@ -55,3 +55,4 @@ vid/clip_achilles_1080.mp4 filter=lfs diff=lfs merge=lfs -text
 vid/clip_ear_1080.mp4 filter=lfs diff=lfs merge=lfs -text
 vid/clip_lecture_1080.mp4 filter=lfs diff=lfs merge=lfs -text
 vid/clip_wash_1080.mp4 filter=lfs diff=lfs merge=lfs -text
+vid/1-msd_sample_25s_1080x1920.mp4 filter=lfs diff=lfs merge=lfs -text
